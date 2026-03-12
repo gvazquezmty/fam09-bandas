@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Almacén - Filtros</title>
+    <style>
+        :root { --cat-yellow: #FFCD00; --cat-black: #191919; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+        
+        .search-container { max-width: 900px; margin: 0 auto 30px auto; text-align: center; }
+        h2 { color: var(--cat-black); text-transform: uppercase; }
+        
+        /* Estilo de la barra de búsqueda */
+        #searchInput {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 3px solid var(--cat-black);
+            border-radius: 8px;
+            outline: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        table { width: 100%; max-width: 1000px; margin: 0 auto; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        th { background: var(--cat-black); color: var(--cat-yellow); padding: 15px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #ddd; }
+        tr:hover { background-color: #fff9c4; }
+
+        .status-badge { padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; }
+        .ok { background: #c8e6c9; color: #2e7d32; } /* Stock suficiente */
+        .low { background: #fff9c4; color: #f57f17; } /* Pedir pronto */
+        .empty { background: #ffcdd2; color: #c62828; } /* Agotado */
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+    <h2>🔍 Control de Inventario Físico</h2>
+    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Escribe N° de parte, marca o equipo (ej: 8V2240 o B-140)...">
+</div>
+
+<table id="inventoryTable">
+    <thead>
+        <tr>    
+            <th>No. PARTE</th>
+            <th>MARCA</th>
+            <th>APLICACION</th>
+            <th>LOCALIZACION</th>
+            <th>STOCK</th>
+            <th>CONTEO</th>
+            <th>DISPONIBLE</th>
+        </tr>
+    </thead>
+    
+    <tbody>
+
+    <tr>    <td>    5V 1700 </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0104B  </td>   <td>    20  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    8V 3350 </td>   <td>    Gates   </td>   <td>    Molino Telesmit </td>   <td>    A0104B  </td>   <td>    3   </td>   <td>    12/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    8V 2800 </td>   <td>    Gates   </td>   <td>    Primario impacto y quijada  </td>   <td>    A0106B  </td>   <td>    18  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    5V 1400 </td>   <td>    Gates   </td>   <td>    Molino canica, bandas   </td>   <td>    A0104B  </td>   <td>    16  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-140   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0104A  </td>   <td>    15  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    5V 1900 </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0104B  </td>   <td>    15  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    8V2240  </td>   <td>    Gates   </td>   <td>    Molino R99-4, R99-2, VSI 4500   </td>   <td>    A0107B  </td>   <td>    15  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-120   </td>   <td>    Gates   </td>   <td>    Bandas primario, gaviones banda 5 corta, Criba gemelas, Criba SCT, bandas   </td>   <td>    A0106A  </td>   <td>    14  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-142   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0104B  </td>   <td>    11  </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-71    </td>   <td>    Gates   </td>   <td>    compresores, Criba tabor primario   </td>   <td>    A0103A  </td>   <td>    9   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-122   </td>   <td>    Gates   </td>   <td>    Banda corta alta frecuencia, retorno    </td>   <td>    A0103A  </td>   <td>    9   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-148   </td>   <td>    Gates   </td>   <td>    Molino 4    </td>   <td>    A0106A  </td>   <td>    9   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-126   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0106A  </td>   <td>    9   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-124   </td>   <td>    Gates   </td>   <td>    Bandas, Eq. 5v1400, 5vx1400 </td>   <td>    A0106A  </td>   <td>    9   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-120   </td>   <td>    Gates   </td>   <td>    Banda grava </td>   <td>    A0104A  </td>   <td>    8   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-105   </td>   <td>    Gates   </td>   <td>    Arena 4  dosificador Arena 5 Eq. B-102  </td>   <td>    A0104B  </td>   <td>    8   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    CP-75   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0107A  </td>   <td>    8   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-102   </td>   <td>    Gates   </td>   <td>    Arena 4 y 5, Eq. B-105  </td>   <td>    A0104B  </td>   <td>    7   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    5VX 1250    </td>   <td>    Gates   </td>   <td>    Molino canica   </td>   <td>    A0104B  </td>   <td>    7   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    8V 2110 </td>   <td>    Gates   </td>   <td>    Equipo fuera de operación   </td>   <td>    A0106A  </td>   <td>    7   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    8V 2240 </td>   <td>    Gates   </td>   <td>    Molino R99-4, R99-2, VSI 4500   </td>   <td>    A0106B  </td>   <td>    7   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-108   </td>   <td>    Gates   </td>   <td>    Banda de grava 1    </td>   <td>    A0107A  </td>   <td>    7   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-88    </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0107A  </td>   <td>    7   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-115   </td>   <td>    Gates   </td>   <td>    Criba gemelas   </td>   <td>    A0104A  </td>   <td>    6   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    D-105   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0105A  </td>   <td>    6   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    8V 1500 </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0106B  </td>   <td>    6   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    D-300   </td>   <td>    Gates   </td>   <td>    Quijada </td>   <td>    A0107A  </td>   <td>    6   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-112   </td>   <td>    Gates   </td>   <td>    Alta frecuencia, criba horizontal8x20, Eq D-128, D-152  </td>   <td>    A0104A  </td>   <td>    5   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-132   </td>   <td>    Gates   </td>   <td>    Criba gemelas, Eq. B115 </td>   <td>    A0104A  </td>   <td>    5   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-150   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0104A  </td>   <td>    5   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-136   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0106A  </td>   <td>    5   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    D-158   </td>   <td>    Gates   </td>   <td>    Alta frecuencia </td>   <td>    A0105A  </td>   <td>    3   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    D-128   </td>   <td>    Gates   </td>   <td>    Eq. 140 y 158   </td>   <td>    A0105A  </td>   <td>    3   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    8V 2120 </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0105A  </td>   <td>    3   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    6N 6650 </td>   <td>    CAT </td>   <td>    0   </td>   <td>    A0107A  </td>   <td>    3   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-90    </td>   <td>    Gates   </td>   <td>    Criba tabor primario    </td>   <td>    A0103A  </td>   <td>    2   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-128   </td>   <td>    Gates   </td>   <td>    Banda arena4    </td>   <td>    A0104A  </td>   <td>    2   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-75    </td>   <td>    Gates   </td>   <td>    Sin uso </td>   <td>    A0103A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-92    </td>   <td>    Gates   </td>   <td>    Sin uso </td>   <td>    A0103A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    B-91    </td>   <td>    Gates   </td>   <td>    Sin uso </td>   <td>    A0103A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-144   </td>   <td>    Gates   </td>   <td>    Equipo fuera de operación   </td>   <td>    A0105A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    D-140   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0105B  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-95    </td>   <td>    Gates   </td>   <td>    Primario    </td>   <td>    A0107A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-96    </td>   <td>    Gates   </td>   <td>    Primario  Eq. C-95  </td>   <td>    A0107A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-80    </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0107A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-116   </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0107A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+    <tr>    <td>    C-75    </td>   <td>    Gates   </td>   <td>    0   </td>   <td>    A0107A  </td>   <td>    1   </td>   <td>    04/03/2026  </td>   <td><span class="status-badge ok">  DISPONIBLE  </span></td>    </tr>
+
+
+
+    </tbody>
+</table>
+
+<script>
+function filterTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toUpperCase();
+    let table = document.getElementById("inventoryTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let textContent = tr[i].textContent.toUpperCase();
+        if (textContent.indexOf(filter) > -1) {
+            tr[i].style.display = "";
+        } else {
+            tr[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
